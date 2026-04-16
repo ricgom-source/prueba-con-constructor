@@ -33,7 +33,7 @@ namespace prueba_con_constructor
                     if(value.Length >=3)
 
                     {
-                        numserie = value;
+                        contraseña = value;
 
                     }
 
@@ -48,6 +48,35 @@ namespace prueba_con_constructor
                 }
             }
 
+            private string nombreusuario;
+
+            public string Nombreusuario
+
+            {
+                get
+
+                {
+
+                    return nombreusuario;
+
+                }
+
+                set
+
+                {
+                    if (value.Length >= 3)
+
+
+                    {
+
+                    }
+
+
+
+
+
+
+            }
 
 
 
