@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices.ComTypes;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
@@ -16,21 +18,21 @@ namespace prueba_con_constructor
 
             public string Contraseña
 
-            { 
+            {
 
-                get 
-                
+                get
+
                 {
                     return contraseña;
-                
+
                 }
 
 
-                set 
-                
-                { 
+                set
 
-                    if(value.Length >=3)
+                {
+
+                    if (value.Length >= 3)
 
                     {
                         contraseña = value;
@@ -40,11 +42,11 @@ namespace prueba_con_constructor
                     else
                     {
 
-                        Console.WriteLine("El nombre debe tener al menos 4 caracteres");
+                        Console.WriteLine("La contraseña debe tener al menos 3 caracteres");
 
                     }
-                
-                
+
+
                 }
             }
 
@@ -68,13 +70,49 @@ namespace prueba_con_constructor
 
 
                     {
+                        nombreusuario = value;
 
                     }
 
+                    else
+
+                    {
+
+                        Console.WriteLine("El nombre debe tener al menos 3 carácteres");
+
+                    }
+
+                }
 
 
+            }
 
 
+            public Cuenta (string contraseña, string nombreusuario)
+
+            {
+                this.Contraseña = contraseña;
+
+                this.Nombreusuario = nombreusuario;
+
+            }
+
+            public string obtenerDatos()
+
+            {
+                return "Nombre de Usuario:" + nombreusuario + Environment.NewLine +
+
+                       "Constraseña: " + contraseña + Environment.NewLine +
+
+                       "-------------------------------------" + Environment.NewLine;
+
+            }
+
+            public void GuardarEnArchivo(string ruta)
+
+            {
+
+                File.AppendAllText(ruta, obtenerDatos());
 
             }
 
@@ -82,16 +120,59 @@ namespace prueba_con_constructor
 
 
 
-
-
-
-
         }
 
 
 
-        static void Main(string[] args)
-        {
+            static void Main(string[] args)
+
+            {
+
+            string ruta = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Usuario.txt");
+
+            string opcion;
+
+            do
+
+            {
+                Console.Write("Ingrese el nombre de usuario: ");
+
+                string nombreusuario = Console.ReadLine();
+
+                Console.WriteLine();
+
+                Console.Write("Ingrese la contraseña que usará: ");
+
+                string contraseña = Console.ReadLine();
+
+                Console.WriteLine();
+
+                Cuenta c = new Cuenta(nombreusuario, contraseña);
+
+                c.GuardarEnArchivo(ruta);
+
+                Console.WriteLine();
+
+                Console.WriteLine("Archivo guardado en: ");
+
+                Console.WriteLine(ruta);
+
+                Console.WriteLine();
+
+                Console.WriteLine("¿Desea registrar otro usuario? (si/no)");
+
+                opcion = Console.ReadLine().ToLower();
+
+                Console.WriteLine();
+
+            }
+            while (opcion == "si");
+
+            
+
+
+
+            }
         }
     }
-}
+
